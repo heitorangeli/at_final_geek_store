@@ -1,0 +1,116 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background: #E8E4D3;
+    background-color: #E8E4D3;
+}
+header{
+    gap: 20px;
+    width: 220px;
+    background: #00aebb;
+    display: flex;
+    flex-direction: column;
+    padding:16px 0;
+    text-align:center;
+    position: fixed;
+    height: 100vh;
+    top: 0;
+}
+.logo{
+    position: fixed;
+    left: 20px;
+    bottom: 15px; 
+    width: 175px;
+    height: 200px;
+    object-fit: cover;
+}
+.disco{
+    border-radius: 30%;
+    width: 175px;
+    height: 200px;
+    object-fit: cover;
+    color: #fff;
+}
+header h1{
+    font-family: Jfont;
+    color: #ad0000;
+    margin-bottom: 8px;
+    font-size:40px;
+}
+nav ul{
+    list-style: none;
+    padding:0;
+}
+nav ul li{
+    display: block;
+    margin: 0 10px
+}
+nav ul li a{
+    font-family: Jfontsmall;
+    color: #031211;
+    font-size: 25px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+nav ul li a:hover{
+    color: #E8E4D3;
+    cursor: pointer;
+}
+section{
+    display: flex;
+    flex-direction: column;
+    padding:20px;
+    margin:30px 500px 30px 290px;
+    width: 76%;
+    height: 20%;
+    border-radius: 16px;
+    background: #031211;
+}
+p{
+    color: #fff;
+}
+.texto-sobre{
+    display:flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+}
+footer{
+    background: #00aebb;
+    color: #E8E4D3;
+    font-size: 20px;
+    text-align: center;
+    padding: 16px 0;
+    margin-left: 220px;
+    bottom: 0;
+    width: 85.5%;
+    top: 100vh;
+    position: sticky;
+}
+section h2{
+    font-family: Jfont;
+    font-size: 40px;
+    color: #E8E4D3;
+    align-self: center;
+}
+label{
+    font-family: Jfontsmall;
+    font-size: 20px;
+    color: #E8E4D3;
+}
+button.btnCadastrar{
+    font-family: Jfontsmall;
+    font-size: 20px;
+    color: #E8E4D3;
+    background-color: #00aebb;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
