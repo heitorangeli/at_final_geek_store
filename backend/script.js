@@ -3,8 +3,8 @@ const API_URL = "http://localhost:3000"
 const btnCadastrar = document.getElementById("btnCadastrar")
 const btnCancelar = document.getElementById("btnCancelar")
 const modal = document.getElementById("modalCadastro")
-const form = document.getElementById("formJogo")
-const lista = document.getElementById("listarJogos")
+const form = document.getElementById("formDisco")
+const lista = document.getElementById("listarDiscos")
 const mensagemVazia = document.getElementById("mensagemVazia")
 
 let idEditando = null
@@ -23,26 +23,28 @@ modal.addEventListener("close", ()=>{
 })
 
 
-async function carregarJogos(){
+async function carregarDiscos(){
     try{
         const resposta = await fetch(API_URL + '/listar')
-        const jogos = await resposta.json()
+        if(!resposta.ok){
+            throw new Error("Falha ao buscar discos")
+        }
+        const discos = await resposta.json()
        
         lista.innerHTML=""
 
-        if(jogos.length == 0){
+        if(discos.length === 0){
             mensagemVazia.hidden=false
-            lista.appendChild(mensagemVazia)
             return
         }
 
         mensagemVazia.hidden = true
 
-        jogos.forEach(jogo => {
-            criarCard(jogo)
+        discos.forEach(disco => {
+            criarCard(disco)
         })
     }catch (erro){
-        console.error("Erro ao carregar jogos: ", erro)
+        console.error("Erro ao carregar discos: ", erro)
         alert("Não foi possível conectar ao servidor")  
     }
 }
@@ -52,19 +54,24 @@ async function carregarJogos(){
 form.addEventListener("submit", async (evento)=>{
     evento.preventDefault()
     if(idEditando !== null){
-        await atualizarJogo(idEditando)
+        await atualizarDisco(idEditando)
     }else{
-        await cadastrarJogo()
+        await cadastrarDisco()
     }
 })
 
-    async function cadastrarJogo(){
-    const novoJogo = {
-        titulo: document.getElementById("titulo").value.trim(),
-        plataforma: document.getElementById("plataforma").value.trim(),
-        desenvolvedora: document.getElementById("desenvolvedora").value.trim(),
-        imagem: document.getElementById("imagem").value.trim(),
-        preco: Number(document.getElementById("preco").value)
+    async function cadastrarDisco(){
+    const novoDisco = {
+        nome: document.getElementById("nome").value.trim(),
+        categoria: document.getElementById("categoria").value.trim(),
+        descricao: document.getElementById("descricao").value.trim(),
+        marca: document.getElementById("marca").value.trim(),
+        preco: Number(document.getElementById("preco").value),
+        quantidade: Number(document.getElementById("quantidade").value),
+        imagem_url: document.getElementById("imagem_url").value.trim(),
+        data_lancamento: document.getElementById("data_lancamento").value.trim(),
+        condicao: document.getElementById("condicao").value.trim(),
+        destaque: document.getElementById("destaque").checked
     }
     try{
         const resposta = await fetch(API_URL + '/cadastrar',{
@@ -72,14 +79,14 @@ form.addEventListener("submit", async (evento)=>{
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(novoJogo)
+            body: JSON.stringify(novoDisco)
         })
         if(resposta.ok){
             form.reset()
             modal.close()
-            carregarJogos()
+            carregarDiscos()
         }else{
-            alert("Erro ao salvar jogos. Verifique DB")
+            alert("Erro ao salvar discos. Verifique DB")
         }
     }catch (erro){
         console.error("Erro na requisição: ", erro)
@@ -87,13 +94,18 @@ form.addEventListener("submit", async (evento)=>{
     }
 }
 
-async function atualizarJogo(id){
-    const jogoAtualizado = {
-        titulo: document.getElementById("titulo").value.trim(),
-        plataforma: document.getElementById("plataforma").value.trim(),
-        desenvolvedora: document.getElementById("desenvolvedora").value.trim(),
-        imagem: document.getElementById("imagem").value.trim(),
-        preco: Number(document.getElementById("preco").value)
+async function atualizarDisco(id){
+    const discoAtualizado = {
+        nome: document.getElementById("nome").value.trim(),
+        categoria: document.getElementById("categoria").value.trim(),
+        descricao: document.getElementById("descricao").value.trim(),
+        marca: document.getElementById("marca").value.trim(),
+        preco: Number(document.getElementById("preco").value),
+        quantidade: Number(document.getElementById("quantidade").value),
+        imagem_url: document.getElementById("imagem_url").value.trim(),
+        data_lancamento: document.getElementById("data_lancamento").value.trim(),
+        condicao: document.getElementById("condicao").value.trim(),
+        destaque: document.getElementById("destaque").checked
     }
     try{
         const resposta = await fetch(API_URL + `/atualizar/${id}`,{
@@ -101,13 +113,13 @@ async function atualizarJogo(id){
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(jogoAtualizado)
+            body: JSON.stringify(discoAtualizado)
         })
         if(resposta.ok){
             modal.close()
-            carregarJogos()
+            carregarDiscos()
         }else{
-            alert("Erro ao atualizar jogo. Verifique DB")
+            alert("Erro ao atualizar disco. Verifique DB")
         }
     }catch (erro){
         console.error("Erro na requisição: ", erro)
@@ -115,15 +127,15 @@ async function atualizarJogo(id){
     }
 }
 
-async function deletarJogo(id){
+async function deletarDisco(id){
     try{
             const resposta = await fetch(API_URL + `/deletar/${id}`,{
                 method: "DELETE"
             })
             if(resposta.ok){
-                carregarJogos()
+                carregarDiscos()
             }else{
-                alert("Erro ao excluir jogo.")
+                alert("Erro ao excluir disco.")
             }
         }catch (erro){
             console.error("Erro na requisição: ", erro)
@@ -131,27 +143,36 @@ async function deletarJogo(id){
         }
     }
 
-function criarCard(jogo){
-    const {id, titulo: nome, plataforma, desenvolvedora, imagem, preco} = jogo
+function criarCard(disco){
+    const {id, nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque} = disco
 
     const card = document.createElement("article")
-    card.classList.add("card-jogo")
+    card.classList.add("card-disco")
     const capa = document.createElement("div")
     capa.classList.add("capa")
     const imagemCapa = document.createElement("img")
-    imagemCapa.src = imagem
+    imagemCapa.src = imagem_url
     capa.appendChild(imagemCapa)
     const info = document.createElement("div")
-    info.classList.add("info-jogo")
+    info.classList.add("info-disco")
     const titulo = document.createElement("h3")
     titulo.textContent = nome
-    const nomePlataforma = document.createElement("p")
-    nomePlataforma.textContent = "Plataforma:" + plataforma
-    const nomeDesenvolvedora = document.createElement("p")
-    nomeDesenvolvedora.textContent = "Desenvolvedora: " + desenvolvedora
+    const nomeCategoria = document.createElement("p")
+    nomeCategoria.textContent = "Categoria: " + categoria
+    const nomeMarca = document.createElement("p")
+    nomeMarca.textContent = "Marca: " + marca
     const valor = document.createElement("strong")
     valor.textContent = preco.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})
-
+    const descricaoDisco = document.createElement("p")
+    descricaoDisco.textContent = "Descrição: " + descricao
+    const dataLancamento = document.createElement("p")
+    dataLancamento.textContent = "Data de Lançamento: " + data_lancamento
+    const condicaoDisco = document.createElement("p")
+    condicaoDisco.textContent = "Condição: " + condicao
+    const destaqueDisco = document.createElement("p")
+    destaqueDisco.textContent = "Destaque: " + (destaque ? "Sim" : "Não")
+    const quantidadeDisco = document.createElement("p")
+    quantidadeDisco.textContent = "Quantidade disponível: " + quantidade
 
     const acoesCard = document.createElement("div")
     acoesCard.classList.add("acoes-card")
@@ -162,11 +183,16 @@ function criarCard(jogo){
     btnEditar.textContent = "Editar"
     btnEditar.addEventListener("click",() => {
         idEditando = id
-        document.getElementById("titulo").value = nome
-        document.getElementById("plataforma").value = plataforma
-        document.getElementById("desenvolvedora").value = desenvolvedora
-        document.getElementById("imagem").value = imagem
+        document.getElementById("nome").value = nome
+        document.getElementById("categoria").value = categoria
+        document.getElementById("marca").value = marca
+        document.getElementById("imagem_url").value = imagem_url
         document.getElementById("preco").value = preco
+        document.getElementById("quantidade").value = quantidade
+        document.getElementById("descricao").value = descricao
+        document.getElementById("data_lancamento").value = String(data_lancamento).slice(0, 10)
+        document.getElementById("condicao").value = condicao
+        document.getElementById("destaque").checked = destaque
         modal.showModal()
     })
 
@@ -174,11 +200,11 @@ function criarCard(jogo){
     btnExcluir.type = "button"
     btnExcluir.classList.add("btn-excluir")
     btnExcluir.textContent = "Excluir"
-    btnExcluir.addEventListener("click",()=>deletarJogo(id))
+    btnExcluir.addEventListener("click",()=>deletarDisco(id))
 
     acoesCard.append(btnEditar, btnExcluir)
-    info.append(titulo, nomePlataforma, nomeDesenvolvedora, valor)
+    info.append(titulo, nomeCategoria, nomeMarca, valor, descricaoDisco, dataLancamento, condicaoDisco, destaqueDisco, quantidadeDisco)
     card.append(capa, info, acoesCard)
     lista.append(card)
 }
-carregarJogos()
+carregarDiscos()

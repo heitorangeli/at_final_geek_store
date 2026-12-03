@@ -1,7 +1,7 @@
 drop database if exists db_geekstore;
 create database db_geekstore;
 use db_geekstore;
-create table if not exists produtos (
+create table if not exists disco (
     id int primary key auto_increment,
     nome varchar(100) not null,
     categoria varchar(50) not null,
@@ -16,7 +16,7 @@ create table if not exists produtos (
     data_cadastro timestamp default current_timestamp
 );
 
-insert into produtos (
+insert into disco (
     nome,
     categoria,
     descricao,
