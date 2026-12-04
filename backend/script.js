@@ -22,7 +22,6 @@ modal.addEventListener("close", ()=>{
     form.reset()
 })
 
-
 async function carregarDiscos(){
     try{
         const resposta = await fetch(API_URL + '/listar')

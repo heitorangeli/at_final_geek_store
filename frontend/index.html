@@ -19,34 +19,58 @@
         </ul>
         </nav>
     </header>
-
-    <section id="sobre">
-        <div class="texto-sobre">
+    <input class="buscar" placeholder="Buscar disco" id="busca"></input>
+    <button onclick="buscar()">Buscar</button>
+    <section id="sobre" class="eduardo">
+        <div>
+            <img src="images/images.png" alt="imagem">
+        </div>
+        <div>
             <h2>SOBRE NÓS</h2>
             <p>Olá, somos a Hard Disc, uma loja para você comprar seus discos favoritos</p>
-            <p>Fomos criados em 2026 </p>
+            <p>Criamos esse site em 2026 para facilitar a compra e cadastro de discos de vinil </p>
         </div>
     </section>
 
-    <section id="comocomprar">
-        <div class="texto-sobre">
+    <section id="comocomprar" class="eduardo">
+        <div>
+            <img src="images/duvida.png" alt="imagem">
+        </div>
+        <div>
             <h2>COMO REALIZAR UMA COMPRA</h2>
             <p>Vá para a seção de discos e clique em comprar</p>
         </div>
     </section>
 
-    <section id="categorias">
-        <div class="texto-sobre">
-            <h2>CATEGORIA DOS PRODUTOS</h2>
-            <p>Oi</p>
-            <P>Olá</P>
-            <p>Principal</p>
+    <section id="categorias" class="eduardo">
+        <div>
+            <img src="images/categoria.png" alt="imagem">
+        </div>
+        <div>
+            <h2>CATEGORIAS DE PRODUTOS</h2>
+            <a href="#rock">Rock</a></li><br><br><br>
+            <a href="#rocknacional">Rock nacional</a><br><br>
+            <a>Pop</a></li><br><br>
         </div>
     </section>
 
+    <section id="produtos" class="eduardo">
+        <h2>DISCOS CADASTRADOS</h2>
+    </section>
+
     <footer>
-        <p>&copy; 2026 - Hard Disk</p>
+        <p>&copy; 2026 - Hard Disc</p>
     </footer>
+
+    </dialog>
+    
+    <section id="discos">
+        <h2>DISCOS CADASTRADOS</h2>
+        <p id="mensagemVazia" hidden>Nenhum disco cadastrado.</p>
+        <div id="listarDiscos"></div>
+    </section>
+    <script src="../backend/scripthome.js"></script>
+<br>
 
 </body>
 </html>

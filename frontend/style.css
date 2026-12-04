@@ -1,129 +1,187 @@
-*{
-    margin:0;
-    padding:0;
+* {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
-body{
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
     display: flex;
     flex-direction: column;
     font-family: Arial, sans-serif;
-    background: #E8E4D3;
     background-color: #E8E4D3;
 }
-header{
+
+header {
     gap: 20px;
     width: 220px;
     background: #00aebb;
     display: flex;
     flex-direction: column;
-    padding:16px 0;
-    text-align:center;
+    padding: 16px 0;
+    text-align: center;
     position: fixed;
     height: 100vh;
     top: 0;
 }
-.logo{
-    position: fixed;
-    left: 20px;
-    bottom: 15px; 
-    width: 175px;
-    height: 200px;
-    object-fit: cover;
-}
-.disco{
-    border-radius: 30%;
-    width: 175px;
-    height: 200px;
-    object-fit: cover;
-    color: #fff;
-}
-header h1{
+
+header h1 {
     font-family: Jfont;
     color: #ad0000;
     margin-bottom: 8px;
-    font-size:40px;
+    font-size: 40px;
 }
-nav ul{
+
+nav ul {
     list-style: none;
-    padding:0;
+    padding: 0;
 }
-nav ul li{
+
+nav ul li {
     display: block;
-    margin: 0 10px
+    margin: 0 10px;
 }
-nav ul li a{
+
+nav ul li a {
     font-family: Jfontsmall;
     color: #031211;
     font-size: 25px;
     text-decoration: none;
     transition: color 0.3s ease;
 }
-nav ul li a:hover{
-    color: #E8E4D3;
+
+nav ul li a:hover {
+    color: #cccccc;
     cursor: pointer;
 }
-section{
+
+img {
+    height: auto;
+    width: 300px;
+}
+
+.logo {
+    position: fixed;
+    left: 20px;
+    bottom: 15px;
+    width: 175px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.disco {
+    border-radius: 30%;
+    width: 175px;
+    height: 200px;
+    object-fit: cover;
+    color: #fff;
+}
+
+div {
+    padding: 10px;
+}
+
+section {
     display: flex;
     flex-direction: column;
-    padding:20px;
-    margin:30px 500px 30px 290px;
+    padding: 20px;
+    margin: 30px 500px 30px 290px;
     width: 76%;
     height: 20%;
     border-radius: 16px;
     background: #031211;
 }
-p{
-    color: #fff;
+
+section.eduardo {
+    flex-direction: row;
 }
-.texto-sobre{
-    display:flex;
+
+section h2 {
+    font-family: Jfont;
+    font-size: 40px;
+    color: #00aebb;
+    align-self: center;
+}
+
+p {
+    color: #fff;
+    font-size: 20px;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+
+.texto-sobre {
+    display: flex;
     flex-direction: column;
     gap: 16px;
     align-items: center;
 }
-footer{
-    background: #00aebb;
-    color: #E8E4D3;
-    font-size: 20px;
-    text-align: center;
-    padding: 16px 0;
-    margin-left: 220px;
-    bottom: 0;
-    width: 85.5%;
-    top: 100vh;
-    position: sticky;
-}
-section h2{
-    font-family: Jfont;
-    font-size: 40px;
-    color: #E8E4D3;
-    align-self: center;
-}
-label{
+
+label {
     font-family: Jfontsmall;
     font-size: 20px;
     color: #E8E4D3;
 }
-button#btnCadastrar{
-    font-family: Jfontsmall;
-    width: 200px;
-    height: 60px;
-    font-size: 20px;
-    color: #E8E4D3;
-    background-color: #00aebb;
-    border: 3px solid #000;
-    margin-left: 300px;
-    margin-top: 20px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-form input{
+
+form input {
     width: 100%;
     padding: 8px;
     margin-bottom: 4px;
     border-radius: 4px;
     border: 1px solid #e8e4d3;
+    background: #fff;
+    color: #000;
 }
+
+.buscar {
+    background: #fff;
+    border: 1px solid #000;
+    color: #000;
+    cursor: text;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 9% 10px 290px;
+}
+
+.buscar p {
+    color: #4e4e4e;
+    margin-bottom: 0;
+}
+
+#categorias a {
+    color: #fff;
+    text-decoration: none;
+}
+
+button {
+    margin: 1px 60% 1px 290px;
+    cursor: pointer;
+}
+
+button.btnCadastrar,
+button#btnCadastrar {
+    font-family: Jfontsmall;
+    font-size: 20px;
+    color: #E8E4D3;
+    background-color: #00aebb;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button#btnCadastrar {
+    width: 200px;
+    height: 60px;
+    border: 3px solid #000;
+    margin-left: 300px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
 dialog {
     scrollbar-width: 20px 5px;
     scrollbar-color: #00aebb #e8e4d3;
@@ -146,7 +204,15 @@ dialog h2 {
     margin-bottom: 20px;
 }
 
-p {
-    font-size: 38px;
-    margin-bottom: 20px;
+footer {
+    background: #00aebb;
+    color: #E8E4D3;
+    font-size: 20px;
+    text-align: center;
+    padding: 16px 0;
+    margin-left: 220px;
+    bottom: 0;
+    width: 85.5%;
+    top: 100vh;
+    position: sticky;
 }
