@@ -24,7 +24,7 @@ npm run dev
 
 ## Wireframes
 - Home
-![wireframe_home](/documents/wireframe_home)
+![wireframe_home](./documents/wireframe_home)
 
 - Painel Administrativo
-![wireframe_admin](/documents/wireframe_admin)
+![wireframe_admin](./documents/wireframe_admin)
