@@ -57,7 +57,7 @@ insert into disco (
     'nono álbum de estúdio do pink floyd, uma obra-prima conceitual com destaque para shine on you crazy diamond e a faixa-título.',
     'harvest/emi',
     279.90,
-    8,
+    1,
     'https://m.media-amazon.com/images/I/71m0ofUWYXL.jpg',
     '1975-09-12',
     'usado',

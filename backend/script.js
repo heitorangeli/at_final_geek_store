@@ -143,7 +143,7 @@ async function deletarDisco(id){
     }
 
 function criarCard(disco){
-    const {id, nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque} = disco
+    const {id, nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque, data_cadastro} = disco
 
     const card = document.createElement("article")
     card.classList.add("card-disco")
@@ -156,12 +156,14 @@ function criarCard(disco){
     info.classList.add("info-disco")
     const titulo = document.createElement("h3")
     titulo.textContent = nome
+    titulo.classList.add("titulo")
     const nomeCategoria = document.createElement("p")
     nomeCategoria.textContent = "Categoria: " + categoria
     const nomeMarca = document.createElement("p")
     nomeMarca.textContent = "Marca: " + marca
     const valor = document.createElement("strong")
     valor.textContent = preco.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})
+    valor.classList.add("valor")
     const descricaoDisco = document.createElement("p")
     descricaoDisco.textContent = "Descrição: " + descricao
     const dataLancamento = document.createElement("p")
@@ -172,6 +174,8 @@ function criarCard(disco){
     destaqueDisco.textContent = "Destaque: " + (destaque ? "Sim" : "Não")
     const quantidadeDisco = document.createElement("p")
     quantidadeDisco.textContent = "Quantidade disponível: " + quantidade
+    const datacadastro= document.createElement("p")
+    datacadastro.textContent = "Data de Cadastro: " + data_cadastro
 
     const acoesCard = document.createElement("div")
     acoesCard.classList.add("acoes-card")
@@ -202,7 +206,7 @@ function criarCard(disco){
     btnExcluir.addEventListener("click",()=>deletarDisco(id))
 
     acoesCard.append(btnEditar, btnExcluir)
-    info.append(titulo, nomeCategoria, nomeMarca, valor, descricaoDisco, dataLancamento, condicaoDisco, destaqueDisco, quantidadeDisco)
+    info.append(titulo, nomeCategoria, nomeMarca, descricaoDisco, dataLancamento, condicaoDisco, destaqueDisco, quantidadeDisco, datacadastro, valor)
     card.append(capa, info, acoesCard)
     lista.append(card)
 }

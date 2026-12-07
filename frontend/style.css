@@ -87,9 +87,9 @@ div {
 section {
     display: flex;
     flex-direction: column;
-    padding: 20px;
+    padding: 16px;
     margin: 30px 500px 30px 290px;
-    width: 76%;
+    width: 80%;
     height: 20%;
     border-radius: 16px;
     background: #031211;
@@ -97,11 +97,6 @@ section {
 
 section.eduardo {
     flex-direction: row;
-}
-section.eduardod {
-    flex-direction: row;
-    background: #e8e4d3;
-    align-items: center;
 }
 
 section h2 {
@@ -145,31 +140,37 @@ form input {
     background: #fff;
     border: 1px solid #000;
     color: #000;
-    cursor: text;
     padding: 10px;
     border-radius: 8px;
-    margin: 10px 9% 10px 290px;
+    margin: 10px 5% 10px 290px;
+    height: 40px;
 }
 
-.buscar p {
-    color: #4e4e4e;
-    margin-bottom: 0;
-}
-
-#categorias a {
+li {
     color: #fff;
     text-decoration: none;
+    margin: 20px;
+}
+
+#listaCategorias {
+    list-style: none;
+    padding: 0;
+}
+
+#listaCategorias li {
+    margin: 8px 0;
 }
 
 button {
-    margin: 18px 100% 1px 89%;
+    margin: 15px 100% 1px 93%;
     cursor: pointer;
     position: absolute;
     background: none;
     border: none;
+    font-size: 20px;
 }
-button.btnCadastrar,
-button#btnCadastrar {
+
+button.btnCadastrar, button#btnCadastrar {
     font-family: Jfontsmall;
     font-size: 20px;
     color: #E8E4D3;
@@ -211,6 +212,21 @@ dialog h2 {
     margin-bottom: 20px;
 }
 
+.campo-destaque {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 4px 0;
+}
+
+#destaque {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+}
+
 footer {
     background: #00aebb;
     color: #E8E4D3;
@@ -223,39 +239,137 @@ footer {
     top: 100vh;
     position: sticky;
 }
+
 footer p {
     margin: 0;
 }
 
-.card-disco{
+.card-disco {
+    position: relative;
     display: flex;
     align-items: center;
     padding: 20px;
     margin: 30px 500px 30px 290px;
-    width: 76%;
+    width: 80%;
     height: 20%;
     border-radius: 16px;
     background: #031211;
     flex-direction: row;
+    position: relative;
 }
+
 .titulo {
     text-transform: uppercase;
     font-size: 40px;
     color: #00aebb;
     align-self: center;
 }
+
 .info-disco {
     display: flex;
     flex-direction: column;
     gap: 0px;
 }
+
 .info-disco p {
-    font-size: 20px;       /* Aumente ou diminua conforme quiser */
-    line-height: 1.25;     /* Deixa as linhas mais próximas */
-    margin: 1px 0;              /* Espaçamento entre os parágrafos */
-}
-.valor {
     font-size: 20px;
+    line-height: 1.25;
+    margin: 1px 0;
+}
+
+.acoes-card {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.acoes-card button {
+    position: static;
+    margin: 0px;
+    padding: 10px 16px;
+    border-radius: 5px;
+    background-color: #00aebb;
+    color: #E8E4D3;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.acoes-card button:hover {
+    transform: translateY(-3px);
+}
+
+.acoes-card .btn-excluir {
+    background-color: #ad0000;
+}
+
+.valor {
+    font-size: 24px;
     color: #00aebb;
     font-weight: bold;
+}
+
+#produtos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #e8e4d3;
+    gap: 0;
+    margin-bottom: 0;
+}
+
+#produtos h2 {
+    color: #ad0000;
+    margin: 0 0 12px;
+}
+
+.botoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 0;
+}
+
+.botoes button {
+    position: static;
+    flex: 1;
+    margin: 0;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 5px;
+}
+
+#btnCadast {
+    background-color: #00aebb;
+    color: #E8E4D3;
+    cursor: pointer;
+}
+
+#btnCancelar {
+    background-color: #000;
+    color: #E8E4D3;
+    cursor: pointer;
+}
+#mensagemVazia {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 60px 500px 30px 290px;
+    width: 80%;
+    height: 20%;
+    border-radius: 16px;
+    background: #031211;
+    flex-direction: row;
+}
+#mensagemVazia[hidden] {
+    display: none;
+}
+.vaiprofinal {
+    margin-top: 41%;
+}
+
+#listaCategorias li {
+    font-size: 22px;
+    margin: 8px 0;
 }

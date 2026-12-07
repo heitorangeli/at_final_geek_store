@@ -19,11 +19,7 @@
         </nav>
     </header>
 <button id="btnCadastrar" type="button">Cadastrar Disco</button>
-    <section id="discos">
-        <h2>DISCOS CADASTRADOS</h2>
-        <p id="mensagemVazia" hidden>Nenhum disco cadastrado.</p>
-        <div id="listarDiscos"></div>
-    </section>
+<br><br><br>
     <dialog id="modalCadastro">
         <h2>Novo Disco</h2>
         <form id = "formDisco">
@@ -45,17 +41,21 @@
             <input type="date" id="data_lancamento" name="data_lancamento" required><br><br>
             <label for="condicao">Condição:</label>
             <input type="text" id="condicao" name="condicao" required><br><br>
+            <div class="campo-destaque">
             <label for="destaque">Destaque:</label>
-            <input type="checkbox" id="destaque" name="destaque"><br><br>
-            <button type="submit">Cadastrar</button>
+            <input type="checkbox" id="destaque" name="destaque">
+            </div>
+            <div class="botoes">
+            <button id="btnCadast" type="submit">Cadastrar</button>
             <button id="btnCancelar" type="button">Cancelar</button>
+            </div>
         </form>
     </dialog>
     <p id="mensagemVazia" hidden>Nenhum disco cadastrado.</p>
         <div id="listarDiscos"></div>
-    <script src="../backend/scripthome.js"></script>
+    <script src="../backend/script.js"></script>
 <br>
-    <footer>
+    <footer class="vaiprofinal">
         <p>&copy; 2026 - Heitor Dorigan de Angeli.</p>
     </footer>
     <br>

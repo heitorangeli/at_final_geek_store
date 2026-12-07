@@ -21,6 +21,17 @@ async function carregarDiscos(){
 
         mensagemVazia.hidden = true
 
+        const categoriasLista = document.getElementById("listaCategorias");
+        categoriasLista.innerHTML = "";
+
+        const categoriasUnicas = [...new Set(discos.map(d => d.categoria))];
+
+        categoriasUnicas.forEach(categoria => {
+            const itemLista = document.createElement("li");
+            itemLista.textContent = categoria;
+            categoriasLista.appendChild(itemLista);
+        });
+
         discos.forEach(disco => {
             criarCard(disco)
         })
@@ -31,7 +42,7 @@ async function carregarDiscos(){
 }
 
 function criarCard(disco){
-    const {id, nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque} = disco
+    const {id, nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque, data_cadastro}= disco
 
     const card = document.createElement("article")
     card.classList.add("card-disco")
@@ -53,6 +64,7 @@ function criarCard(disco){
     nomeMarca.textContent = "Marca: " + marca
     const valor = document.createElement("strong")
     valor.textContent = preco.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})
+    valor.classList.add("valor")
     const descricaoDisco = document.createElement("p")
     descricaoDisco.textContent = "Descrição: " + descricao
     const dataLancamento = document.createElement("p")
@@ -84,7 +96,6 @@ function criarCard(disco){
     lista.appendChild(card)
 }
 
-// Função barra de busca
 function buscarnome() {
     const termobusca = document.getElementById('buscainput').value.trim().toLowerCase()
     
@@ -93,22 +104,19 @@ function buscarnome() {
         return
     }
 
-    //Seleciona os elementos que tem o atibuto 'titulo'
     const elementosnosite = document.querySelectorAll('[nome]')
     let encontrado = null
 
-    //Procura o nome no html
     for (let elemento of elementosnosite) {
         const nomeElemento = elemento.getAttribute('nome').toLowerCase();
 
         if (nomeElemento.includes(termobusca)) {
             encontrado = elemento;
-            break // Para no primeiro resultado encontrado
+            break
         }
     }
 
     if(encontrado){
-        //Vai até o elemento no html
         encontrado.scrollIntoView({behavior: 'smooth', block: 'center'})
     } else{
         alert('nome não encontrado')
