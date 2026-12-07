@@ -1,6 +1,7 @@
 drop database if exists db_geekstore;
 create database db_geekstore;
 use db_geekstore;
+
 create table if not exists disco (
     id int primary key auto_increment,
     nome varchar(100) not null,
@@ -30,7 +31,7 @@ insert into disco (
 ) values(
     'definitely maybe',
     'rock/britpop',
-    'álbum de estreia da banda britânica oasis, um dos marcos do britpop com clássicos como live forever e supersonic.',
+    'álbum de estreia da banda britânica oasis, um dos marcos do britpop com clássicos como live forever e Supersonic.',
     'creation records',
     249.90,
     15,
@@ -62,4 +63,28 @@ insert into disco (
     '1975-09-12',
     'usado',
     false
+),
+(
+    'the bends',
+    'rock alternativo',
+    'segundo álbum de estúdio da banda britânica radiohead, aclamado pela crítica e marcado por faixas como Just, Iron Lung e Fake Plastic Trees.',
+    'parlophone',
+    259.90,
+    9,
+    'https://upload.wikimedia.org/wikipedia/pt/b/bf/TheBends.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original',
+    '1995-03-13',
+    'novo',
+    true
+),
+(
+    'use your illusion i',
+    'hard rock',
+    'terceiro álbum de estúdio do guns n'' roses, marcado por faixas épicas e grandes sucessos como November Rain e Don''t Cry.',
+    'geffen records',
+    289.90,
+    8,
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVtvl5F0Twm6nV6x7DQ4ZH3Y1UcTvGa57C1ARCGE-C6w&s=10',
+    '1991-09-17',
+    'novo',
+    true
 );
