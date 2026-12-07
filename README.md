@@ -26,8 +26,27 @@ npm run dev
 - Eduardo Moretti
 - Heitor Dorigan
 ## Wireframes
-- Home<br>
+- Home
+
 ![wireframe_home](documents/wireframe_home.png)
 
-- Painel Administrativo<br>
+- Painel Administrativo
+ 
 ![wireframe_admin](documents/wireframe_admin.png)
+
+## Prints do site
+- Home da pagina
+ 
+![home](documents/homepage.png)
+
+- Discos cadastrados no home
+ 
+![discos do home](documents/homepagedisc.png)
+
+- Pagina administrativa
+ 
+![imagem](documents/admpage.png)
+
+- Dialog para cadastro
+ 
+![imagem](documents/dialog.png)
