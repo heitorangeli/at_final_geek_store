@@ -23,8 +23,8 @@ npm run dev
 - 4 Acesse o site pelo live server
 
 ## Wireframes
-- Home
-![wireframe_home](../documents/wireframe_home)
+- Home<br>
+![wireframe_home](documents/wireframe_home.png)
 
-- Painel Administrativo
-![wireframe_admin](../documents/wireframe_admin)
+- Painel Administrativo<br>
+![wireframe_admin](documents/wireframe_admin.png)
