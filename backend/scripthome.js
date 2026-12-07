@@ -35,6 +35,8 @@ function criarCard(disco){
 
     const card = document.createElement("article")
     card.classList.add("card-disco")
+    card.setAttribute("nome", nome);
+
     const capa = document.createElement("div")
     capa.classList.add("capa")
     const imagemCapa = document.createElement("img")
@@ -43,6 +45,7 @@ function criarCard(disco){
     const info = document.createElement("div")
     info.classList.add("info-disco")
     const titulo = document.createElement("h3")
+    titulo.classList.add("titulo")
     titulo.textContent = nome
     const nomeCategoria = document.createElement("p")
     nomeCategoria.textContent = "Categoria: " + categoria
@@ -68,16 +71,48 @@ function criarCard(disco){
         titulo,
         nomeCategoria,
         nomeMarca,
-        valor,
         descricaoDisco,
         dataLancamento,
         condicaoDisco,
         destaqueDisco,
         quantidadeDisco,
-        acoesCard
+        acoesCard,
+        valor
     )
 
     card.append(capa, info)
     lista.appendChild(card)
 }
+
+// Função barra de busca
+function buscarnome() {
+    const termobusca = document.getElementById('buscainput').value.trim().toLowerCase()
+    
+    if(!termobusca) {
+        alert('Digite um nome válido')
+        return
+    }
+
+    //Seleciona os elementos que tem o atibuto 'titulo'
+    const elementosnosite = document.querySelectorAll('[nome]')
+    let encontrado = null
+
+    //Procura o nome no html
+    for (let elemento of elementosnosite) {
+        const nomeElemento = elemento.getAttribute('nome').toLowerCase();
+
+        if (nomeElemento.includes(termobusca)) {
+            encontrado = elemento;
+            break // Para no primeiro resultado encontrado
+        }
+    }
+
+    if(encontrado){
+        //Vai até o elemento no html
+        encontrado.scrollIntoView({behavior: 'smooth', block: 'center'})
+    } else{
+        alert('nome não encontrado')
+    }
+}
+
 carregarDiscos()

@@ -19,8 +19,10 @@
         </ul>
         </nav>
     </header>
-    <input class="buscar" placeholder="Buscar disco" id="busca"></input>
-    <button onclick="buscar()">Buscar</button>
+    <!-- Barra de buscar -->
+    <input type="text" class="buscar" id="buscainput" placeholder="Buscar disco" onkeydown="if(event.key === 'Enter') buscarnome()">
+    <button onclick="buscarnome()">🔎</button>
+
     <section id="sobre" class="eduardo">
         <div>
             <img src="images/images.png" alt="imagem">
@@ -38,7 +40,11 @@
         </div>
         <div>
             <h2>COMO REALIZAR UMA COMPRA</h2>
-            <p>Vá para a seção de discos e clique em comprar</p>
+            <p>Como não podemos entregar os produtos online, recomendamos que vá em nossa loja 
+                para comprar os discos pessoalmente. Aqui no site apenas 
+                mostramos os produtos disponíveis em nossa loja.</p>
+            <p>Nossa loja: Rua 67, abertos de segunda à sábado das 9h às 18h</p>
+            <p>Em caso de dúvidas, ligue para nosso número: (19) 92367-2395</p>
         </div>
     </section>
 
@@ -48,13 +54,12 @@
         </div>
         <div>
             <h2>CATEGORIAS DE PRODUTOS</h2>
-            <a href="#rock">Rock</a></li><br><br><br>
-            <a href="#rocknacional">Rock nacional</a><br><br>
-            <a>Pop</a></li><br><br>
+            <li>Rock</li>
+            <li>Rock</li>
         </div>
     </section>
 
-    <section id="produtos" class="eduardo">
+    <section id="produtos" class="eduardod">
         <h2>DISCOS CADASTRADOS</h2>
     </section>
 
@@ -63,14 +68,10 @@
     </footer>
 
     </dialog>
-    
-    <section id="discos">
-        <h2>DISCOS CADASTRADOS</h2>
+
         <p id="mensagemVazia" hidden>Nenhum disco cadastrado.</p>
         <div id="listarDiscos"></div>
-    </section>
     <script src="../backend/scripthome.js"></script>
-<br>
 
 </body>
 </html>

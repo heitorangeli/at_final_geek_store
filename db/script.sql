@@ -42,7 +42,7 @@ insert into disco (
 (
     'sgt. pepper''s lonely hearts club band',
     'rock psicodélico',
-    'oitavo álbum de estúdio dos the beatles, amplamente considerado o álbuns mais influente da história da música.',
+    'oitavo álbum de estúdio dos the beatles, amplamente considerado o álbum mais influente da história da música.',
     'parlophone',
     299.90,
     10,
