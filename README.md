@@ -22,6 +22,9 @@ npm run dev
 ```
 - 4 Acesse o site pelo live server
 
+## Autores do projeto
+- Eduardo Moretti
+- Heitor Dorigan
 ## Wireframes
 - Home<br>
 ![wireframe_home](documents/wireframe_home.png)
