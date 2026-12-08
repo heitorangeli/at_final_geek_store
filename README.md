@@ -17,10 +17,11 @@ Atualmente, a empresa realiza o controle de seus produtos manualmente, utilizand
 - 2 Abra com VsCode
 - 3 Em um teminal CMD ou BASH, digite:
 ```
-npm install
+npm install express cors mysql2
 npm run dev
 ```
-- 4 Acesse o site pelo live server
+- 4 Ligue o xampp (cole o script do banco de dados se for preciso)
+- 5 Acesse o site pelo live server
 
 ## Autores do projeto
 - [Eduardo](https://github.com/eduardomorettiv)
