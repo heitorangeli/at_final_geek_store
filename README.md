@@ -23,8 +23,8 @@ npm run dev
 - 4 Acesse o site pelo live server
 
 ## Autores do projeto
-- Eduardo Moretti
-- Heitor Dorigan
+- [Eduardo](https://github.com/eduardomorettiv)
+- [Heitor](https://github.com/heitorangeli)
 ## Wireframes
 - Home
 
