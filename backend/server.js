@@ -39,7 +39,7 @@ const atualizarDisco = (req, res)=> {
     const {nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque} = req.body
 
     if(dadosDiscoValidos(req.body)){
-        const sql = "UPDATE disco SET nome = ?, categoria = ?, descricao = ?, marca = ?, preco = ?, quantidade = ?, imagem_url = ?, data_lancamento = ?, condicao = ?, destaque = ?, data_cadastro = ? WHERE id = ?"
+        const sql = "UPDATE disco SET nome = ?, categoria = ?, descricao = ?, marca = ?, preco = ?, quantidade = ?, imagem_url = ?, data_lancamento = ?, condicao = ?, destaque = ? WHERE id = ?"
         const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque, id]
 
         db.query(sql,valores,(erro, resultado)=>{

@@ -193,7 +193,8 @@ function criarCard(disco){
         document.getElementById("preco").value = preco
         document.getElementById("quantidade").value = quantidade
         document.getElementById("descricao").value = descricao
-        document.getElementById("data_lancamento").value = String(data_lancamento).slice(0, 10)
+        const [dia, mes, ano] = String(data_lancamento).split("/")
+        document.getElementById("data_lancamento").value = ano && mes && dia ? `${ano}-${mes}-${dia}` : ""
         document.getElementById("condicao").value = condicao
         document.getElementById("destaque").checked = destaque
         modal.showModal()
