@@ -9,8 +9,10 @@ Atualmente, a empresa realiza o controle de seus produtos manualmente, utilizand
 - VsCode
 - Node.js
 - JavaScript
-- JSON
-- Insomnia
+- Mysql
+- HTML
+- CSS
+- Drawio
 
 ## Método para testar o projeto:
 - 1 Clone este repositório
@@ -23,31 +25,32 @@ npm run dev
 - 4 Ligue o xampp (cole o script do banco de dados se for preciso)
 - 5 Acesse o site pelo live server
 
+### Para ter acesso parcial ao site: https://heitorangeli.github.io/at_final_geek_store/adm.html
 ## Autores do projeto
 - [Eduardo](https://github.com/eduardomorettiv)
 - [Heitor](https://github.com/heitorangeli)
 ## Wireframes
-- Home
+- ### Home
 
 ![wireframe_home](documents/wireframe_home.png)
 
-- Painel Administrativo
+- ### Painel Administrativo
  
 ![wireframe_admin](documents/wireframe_admin.png)
 
 ## Prints do site
-- Home da pagina
+- ### Home da pagina
  
 ![home](documents/homepage.png)
 
-- Discos cadastrados no home
+- ### Discos cadastrados no home
  
 ![discos do home](documents/homepagedisc.png)
 
-- Pagina administrativa
+- ### Pagina administrativa
  
 ![imagem](documents/admpage.png)
 
-- Dialog para cadastro
+- ### Dialog para cadastro
  
 ![imagem](documents/dialog.png)
